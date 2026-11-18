@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cscvedov7udpv" path="res://Addons/Godot/AnimationLibrary_Godot_Standard.glb" id="2_wq4x3"]
 [ext_resource type="PackedScene" uid="uid://d0y6frxfxhhvn" path="res://SRC/Scenes/Launcher/projectile_launcher.tscn" id="3_hxv1s"]
 [ext_resource type="PackedScene" uid="uid://cg68kl5xvwq5b" path="res://SRC/Scenes/Projectile/projectile.tscn" id="4_6xn0s"]
+[ext_resource type="PackedScene" uid="uid://64uc5bwin2c3" path="res://SRC/Scenes/Projectile/projectile_bouncy.tscn" id="5_xdfjo"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hk3cl"]
 
@@ -12,11 +13,22 @@ top_radius = 0.1
 bottom_radius = 0.1
 height = 0.5
 
+[sub_resource type="BoxMesh" id="BoxMesh_d07cm"]
+size = Vector3(0.1, 1, 0.2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hk3cl"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 1
+
 [node name="Player" type="CharacterBody3D" unique_id=1509667205 node_paths=PackedStringArray("weapons")]
 collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_twnku")
-weapons = [NodePath("ProjectileLauncher")]
+weapons = [NodePath("ProjectileLauncher"), NodePath("ProjectileLauncher2")]
 target_distance = 0.1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=957264619]
@@ -39,9 +51,53 @@ target_position = Vector3(0, -1.5, 0)
 [node name="ProjectileLauncher" parent="." unique_id=2078931900 node_paths=PackedStringArray("parent") instance=ExtResource("3_hxv1s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17819875, 1.6021976, 0)
 visible = false
+colldown = 0.1
 projectile = ExtResource("4_6xn0s")
 parent = NodePath("..")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ProjectileLauncher" unique_id=212024486]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
 mesh = SubResource("CylinderMesh_hk3cl")
+
+[node name="ProjectileLauncher2" parent="." unique_id=1677939037 node_paths=PackedStringArray("parent") instance=ExtResource("3_hxv1s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17819875, 1.6021976, 0)
+visible = false
+colldown = 0.2
+projectile = ExtResource("5_xdfjo")
+parent = NodePath("..")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ProjectileLauncher2" unique_id=292606462]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("BoxMesh_d07cm")
+
+[node name="Hud" type="CanvasLayer" parent="." unique_id=62618885]
+
+[node name="Crosshair" type="Control" parent="Hud" unique_id=627760441]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Hud/Crosshair" unique_id=16856223]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.5
+offset_top = -2.5
+offset_right = 2.5
+offset_bottom = 2.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hk3cl")

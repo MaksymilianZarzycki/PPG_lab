@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://i4n3p8crxy7r"]
+
+[ext_resource type="Script" uid="uid://8su8e6ymvusd" path="res://SRC/Components/hurt_box.gd" id="1_4q5ub"]
+[ext_resource type="Script" uid="uid://cj3opb7tbo4no" path="res://SRC/Scenes/Target/target.gd" id="1_ujnkq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ujnkq"]
+albedo_color = Color(0.99999994, 0.23274228, 0.42805037, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hk3cl"]
+material = SubResource("StandardMaterial3D_ujnkq")
+height = 0.2
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_hk3cl"]
+height = 0.2
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ujnkq"]
+height = 0.2
+
+[node name="Target" type="StaticBody3D" unique_id=917041628]
+collision_priority = 5.0
+script = ExtResource("1_ujnkq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1645077996]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_hk3cl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=443709710]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("CylinderShape3D_hk3cl")
+
+[node name="Hurtbox" type="Area3D" parent="." unique_id=1717821908]
+collision_layer = 3
+collision_mask = 0
+priority = 10
+script = ExtResource("1_4q5ub")
+metadata/_custom_type_script = "uid://8su8e6ymvusd"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=514936094]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("CylinderShape3D_ujnkq")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1311827552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.10384929)
+text = "Damage"
+
+[connection signal="took_damage" from="Hurtbox" to="." method="_on_hurtbox_took_damage"]

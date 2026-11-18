@@ -1,5 +1,12 @@
 [gd_scene format=3 uid="uid://64uc5bwin2c3"]
 
+[ext_resource type="Script" uid="uid://bkk4c17gxia4j" path="res://SRC/Scenes/Projectile/projectile_rb.gd" id="1_2v4hl"]
+[ext_resource type="PackedScene" uid="uid://c7lo6twnuxawy" path="res://SRC/Scenes/Effects/HitSparks/hit_effect.tscn" id="2_cmbb0"]
+[ext_resource type="Script" uid="uid://bpweqm5hods8g" path="res://SRC/Components/destroy_timer.gd" id="3_eyq4c"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_eyq4c"]
+bounce = 10.0
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_hk3cl"]
 radius = 0.1
 
@@ -14,10 +21,37 @@ height = 0.2
 radial_segments = 4
 rings = 2
 
-[node name="Projectile_Bouncy" type="RigidBody3D" unique_id=314158196]
+[sub_resource type="SphereShape3D" id="SphereShape3D_gx0c2"]
+radius = 0.108510084
+
+[node name="Projectile_Bouncy" type="RigidBody3D" unique_id=314158196 node_paths=PackedStringArray("hitbox", "destroy_timer")]
+collision_layer = 0
+physics_material_override = SubResource("PhysicsMaterial_eyq4c")
+continuous_cd = true
+linear_damp = 1.0
+script = ExtResource("1_2v4hl")
+damage = 10
+initial_force = 50.0
+hitbox = NodePath("Area3D")
+hitEffect = ExtResource("2_cmbb0")
+destroy_timer = NodePath("Timer")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1732370789]
 shape = SubResource("SphereShape3D_hk3cl")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=708425902]
 mesh = SubResource("SphereMesh_hk3cl")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=2107784976]
+collision_layer = 0
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1554083097]
+shape = SubResource("SphereShape3D_gx0c2")
+
+[node name="Timer" type="Timer" parent="." unique_id=1172209596 node_paths=PackedStringArray("target")]
+wait_time = 5.0
+one_shot = true
+autostart = true
+script = ExtResource("3_eyq4c")
+target = NodePath("..")

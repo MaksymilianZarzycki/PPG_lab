@@ -2,9 +2,12 @@ class_name Projectile
 extends Node3D
 
 @export var damage: int
+@export var destroy_on_collision: bool = false;
 @export var initial_force: float
 
 @export var hitbox: Area3D
+
+@export var hitEffect: PackedScene
 
 var direction: Vector3
 
@@ -12,6 +15,7 @@ var direction: Vector3
 func _ready() -> void:
 	hitbox.area_entered.connect(_on_area_enter)
 	hitbox.body_entered.connect(_on_body_enter)
+	
 
 func _physics_process(delta: float) -> void:
 	position += direction * initial_force * delta
@@ -19,8 +23,15 @@ func _physics_process(delta: float) -> void:
 func _on_area_enter(area: Area3D):
 	if area is Hurtbox:
 		(area as Hurtbox).hit(damage)
+		var new_effect:Node3D = hitEffect.instantiate()
+		new_effect.global_transform = global_transform
+		get_parent().add_child(new_effect)
 		queue_free()
 
 func _on_body_enter(body: Node3D):
 		if (body as CollisionObject3D).collision_layer == 1:
-			queue_free()
+			var new_effect:Node3D = hitEffect.instantiate()
+			new_effect.global_transform = global_transform
+			get_parent().add_child(new_effect)
+			if destroy_on_collision:
+				queue_free()

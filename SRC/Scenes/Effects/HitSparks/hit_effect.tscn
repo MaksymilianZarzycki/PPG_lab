@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://c7lo6twnuxawy"]
+
+[ext_resource type="Script" uid="uid://bpweqm5hods8g" path="res://SRC/Components/destroy_timer.gd" id="1_xddil"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k50j0"]
+shading_mode = 0
+albedo_color = Color(0.9596705, 0.97864896, 0.80989456, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_gx0c2"]
+material = SubResource("StandardMaterial3D_k50j0")
+radius = 0.02
+height = 0.04
+radial_segments = 4
+rings = 3
+
+[node name="HitEffect" type="Node3D" unique_id=1346352522]
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=50579143]
+explosiveness = 0.9
+mesh = SubResource("SphereMesh_gx0c2")
+direction = Vector3(0, 0, 1)
+spread = 180.0
+gravity = Vector3(0, -5, 0)
+initial_velocity_min = 5.0
+initial_velocity_max = 5.0
+linear_accel_min = -1.0
+linear_accel_max = -1.0
+angle_max = 180.0
+
+[node name="Timer" type="Timer" parent="." unique_id=1059746133 node_paths=PackedStringArray("target")]
+one_shot = true
+autostart = true
+script = ExtResource("1_xddil")
+target = NodePath("..")

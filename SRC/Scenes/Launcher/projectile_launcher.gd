@@ -18,10 +18,12 @@ func _ready() -> void:
 func shoot(direction: Vector3):
 	if can_shoot:
 		can_shoot = false
-		var new_projectile: Projectile = projectile.instantiate()
+		var new_projectile = projectile.instantiate()
+		new_projectile.direction = direction
 		parent.get_parent().add_child(new_projectile)
 		new_projectile.global_position = spawn_point.global_position
-		new_projectile.direction = direction
+		new_projectile.look_at(direction)
+		
 		cooldown_timer.start()
 
 func _on_cooldown_timer_timeout():

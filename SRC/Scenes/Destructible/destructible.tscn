@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://b2mnxb3wdqskh"]
+
+[ext_resource type="Script" uid="uid://pjgpcs2mkl22" path="res://SRC/Scenes/Destructible/destructible.gd" id="1_ey53r"]
+[ext_resource type="Script" uid="uid://8su8e6ymvusd" path="res://SRC/Components/hurt_box.gd" id="1_vqkd6"]
+[ext_resource type="PackedScene" uid="uid://cpy5xglf0lnfi" path="res://SRC/Scenes/Destructible/chunk.tscn" id="2_vdmkj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gx0c2"]
+albedo_color = Color(1, 0.6239584, 0.25446895, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ey53r"]
+material = SubResource("StandardMaterial3D_gx0c2")
+height = 0.2
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_vdmkj"]
+height = 0.2
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_po37u"]
+height = 0.2
+
+[node name="Destructible" type="StaticBody3D" unique_id=111042658]
+script = ExtResource("1_ey53r")
+chunk = ExtResource("2_vdmkj")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1912465596]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_ey53r")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2097125820]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("CylinderShape3D_vdmkj")
+
+[node name="Hurtbox" type="Area3D" parent="." unique_id=1784734865]
+collision_layer = 3
+collision_mask = 0
+script = ExtResource("1_vqkd6")
+metadata/_custom_type_script = "uid://8su8e6ymvusd"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=2045587262]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("CylinderShape3D_po37u")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1175136594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.10384929)
+text = "Damage"
+
+[connection signal="took_damage" from="Hurtbox" to="." method="_on_hurtbox_took_damage"]
