@@ -1,8 +1,9 @@
 extends CharacterBody3D
 
 
-@export var speed = 5.0
-@export var reduced_speed = 2.5
+@export var speed = 3.0
+@export var reduced_speed = 2.0
+@export var sprint_speed = 8
 
 @export var jump_velocity = 4.5
 @export var mouse_sensitivity = 0.01
@@ -15,6 +16,9 @@ var current_weapon = 0
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var collision_shape_3d: CollisionShape3D = $CollisionShape3D
 @onready var ground_ray: RayCast3D = $GroundRay
+@onready var interaction_ray: RayCast3D = $CameraPivot/InteractionRay
+@onready var label: Label = $Hud/Label
+@onready var grab_point: Node3D = $CameraPivot/InteractionRay/GrabPoint
 
 @onready var model: Node3D = $AnimationLibrary_Godot_Standard
 @onready var animation_player: AnimationPlayer = $AnimationLibrary_Godot_Standard/AnimationPlayer
@@ -24,6 +28,7 @@ var current_weapon = 0
 var original_collider_height : float
 var current_zoom: float
 var current_speed: float
+var interaction_target: Interactable
 
 @export_group("RTS movement")
 var rts_mode:bool
@@ -43,8 +48,21 @@ func _physics_process(delta: float) -> void:
 	if rts_mode:
 		rts_movement(delta)
 	else:
-		movement(delta)
+		if Input.is_action_pressed("sprint"):
+			current_speed = sprint_speed
+		else:
+			current_speed = speed
 		combat()
+		movement(delta)
+		
+		if Input.is_action_pressed("interact"):
+			if interaction_target:
+				interaction_target.interact(self)
+			elif interaction_ray.is_colliding() and interaction_ray.get_collider() is Interactable:
+				interaction_target = interaction_ray.get_collider()
+		if Input.is_action_just_released("interact"):
+			interaction_target = null
+			
 	move_and_slide()
 	
 
@@ -99,7 +117,10 @@ func movement(delta:float) -> void:
 		if Input.is_action_pressed("crouch"):
 			animation_player.play("Crouch_Fwd")
 		else:
-			animation_player.play("Sprint")
+			if Input.is_action_pressed("sprint"):
+				animation_player.play("Sprint")
+			else:
+				animation_player.play("Walk")
 	else:
 		if Input.is_action_pressed("crouch"):
 			animation_player.play("Crouch_Idle")
@@ -147,3 +168,9 @@ func on_rts_mode_change(value:bool):
 		camera_3d.make_current()
 func on_rts_target_set(target_pos:Vector3):
 	rts_move_target = target_pos
+
+func get_label() -> Label:
+	return label
+	
+func get_grab_point() -> Node3D:
+	return grab_point

@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://3vivtebu80nx"]
+
+[ext_resource type="Script" uid="uid://bunqphdn8or1k" path="res://SRC/Scenes/Box/grabable.gd" id="1_kevgv"]
+[ext_resource type="Script" uid="uid://wqj1xrdv8ofv" path="res://SRC/Components/interactable.gd" id="1_rnr64"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gx0c2"]
+albedo_color = Color(1, 0, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hk3cl"]
+material = SubResource("StandardMaterial3D_gx0c2")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hk3cl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gx0c2"]
+size = Vector3(1.1, 1.1, 1.1)
+
+[node name="Box" type="RigidBody3D" unique_id=249441480]
+collision_layer = 1073741825
+script = ExtResource("1_kevgv")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1689512750]
+mesh = SubResource("BoxMesh_hk3cl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1438970442]
+shape = SubResource("BoxShape3D_hk3cl")
+
+[node name="Interactable" type="Area3D" parent="." unique_id=297018924]
+collision_layer = 8388608
+collision_mask = 0
+collision_priority = 5.0
+script = ExtResource("1_rnr64")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable" unique_id=1296170612]
+shape = SubResource("BoxShape3D_gx0c2")
+
+[connection signal="interaction" from="Interactable" to="." method="_on_interactable_interaction"]

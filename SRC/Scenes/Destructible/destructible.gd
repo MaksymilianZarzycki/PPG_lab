@@ -20,3 +20,6 @@ func _on_hurtbox_took_damage(damage: int) -> void:
 			var direction = Vector3(randf_range(-1,1),randf_range(-1,1),randf_range(-1,1)).normalized()
 			(new_chunk as RigidBody3D).apply_impulse(direction * 10)
 		queue_free()
+
+func get_marker_color() -> Color:
+	return Color(1,0,0)

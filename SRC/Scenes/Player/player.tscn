@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://d0y6frxfxhhvn" path="res://SRC/Scenes/Launcher/projectile_launcher.tscn" id="3_hxv1s"]
 [ext_resource type="PackedScene" uid="uid://cg68kl5xvwq5b" path="res://SRC/Scenes/Projectile/projectile.tscn" id="4_6xn0s"]
 [ext_resource type="PackedScene" uid="uid://64uc5bwin2c3" path="res://SRC/Scenes/Projectile/projectile_bouncy.tscn" id="5_xdfjo"]
+[ext_resource type="PackedScene" uid="uid://dc2xrmvnwtx3c" path="res://SRC/Scenes/Mnimap/minimap.tscn" id="6_1wbd2"]
+[ext_resource type="Script" uid="uid://ev4db650x8qd" path="res://SRC/Scenes/Mnimap/minimap_area.gd" id="6_ymfoh"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hk3cl"]
 
@@ -23,6 +25,9 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 corner_detail = 1
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_hk3cl"]
+radius = 50.0
 
 [node name="Player" type="CharacterBody3D" unique_id=1509667205 node_paths=PackedStringArray("weapons")]
 collision_layer = 2
@@ -43,6 +48,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5683429, 1.9048343, 0)
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=684394251]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+
+[node name="InteractionRay" type="RayCast3D" parent="CameraPivot" unique_id=2091455631]
+target_position = Vector3(0, 0, -3)
+collision_mask = 2155872257
+collide_with_areas = true
+
+[node name="GrabPoint" type="Node3D" parent="CameraPivot/InteractionRay" unique_id=1449427777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
 
 [node name="GroundRay" type="RayCast3D" parent="." unique_id=1370336841]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -101,3 +114,37 @@ offset_bottom = 2.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hk3cl")
+
+[node name="Label" type="Label" parent="Hud" unique_id=69347247]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Control" type="Control" parent="Hud" unique_id=669546295]
+custom_minimum_size = Vector2(170, 170)
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Minimap" parent="Hud/Control" unique_id=1996332993 instance=ExtResource("6_1wbd2")]
+layout_mode = 1
+
+[node name="MinimapArea" type="Area3D" parent="." unique_id=1472580436]
+collision_layer = 1073741824
+collision_mask = 1073741824
+script = ExtResource("6_ymfoh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MinimapArea" unique_id=1360237808]
+shape = SubResource("SphereShape3D_hk3cl")
+
+[connection signal="area_entered" from="MinimapArea" to="MinimapArea" method="_on_area_entered"]
+[connection signal="area_exited" from="MinimapArea" to="MinimapArea" method="_on_area_exited"]
+[connection signal="body_entered" from="MinimapArea" to="MinimapArea" method="_on_body_entered"]
+[connection signal="body_exited" from="MinimapArea" to="MinimapArea" method="_on_body_exited"]
+[connection signal="mini_map_update" from="MinimapArea" to="Hud/Control/Minimap" method="_on_minimap_area_mini_map_update"]

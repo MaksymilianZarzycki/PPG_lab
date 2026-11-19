@@ -25,7 +25,7 @@ rings = 2
 radius = 0.108510084
 
 [node name="Projectile_Bouncy" type="RigidBody3D" unique_id=314158196 node_paths=PackedStringArray("hitbox", "destroy_timer")]
-collision_layer = 0
+collision_layer = 1073741824
 physics_material_override = SubResource("PhysicsMaterial_eyq4c")
 continuous_cd = true
 linear_damp = 1.0

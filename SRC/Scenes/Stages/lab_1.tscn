@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://ckx12tnqwbx8x"]
 
+[ext_resource type="PackedScene" uid="uid://3vivtebu80nx" path="res://SRC/Scenes/Box/box.tscn" id="1_cobbh"]
 [ext_resource type="PackedScene" uid="uid://c4nckhb1xykmr" path="res://SRC/Scenes/Player/player.tscn" id="2_iv3tw"]
 [ext_resource type="PackedScene" uid="uid://i4n3p8crxy7r" path="res://SRC/Scenes/Target/target.tscn" id="3_8alel"]
 [ext_resource type="PackedScene" uid="uid://cbdkjdnr5gree" path="res://SRC/Scenes/TopDownCamera/top_down_camera.tscn" id="3_d07cm"]
@@ -74,6 +75,15 @@ mesh = SubResource("BoxMesh_gx0c2")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube5" unique_id=919420013]
 shape = SubResource("BoxShape3D_k50j0")
 
+[node name="Cube6" type="StaticBody3D" parent="." unique_id=538862341]
+transform = Transform3D(0.51763815, 0, -1.9318516, 0, 2, 0, 1.9318516, 0, 0.51763815, 6.185419, 2.8404872, 3.8318155)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cube6" unique_id=1535469282]
+mesh = SubResource("BoxMesh_gx0c2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube6" unique_id=19315902]
+shape = SubResource("BoxShape3D_k50j0")
+
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1476036297]
 transform = Transform3D(0.68059766, -0.69940317, -0.21822529, 0, -0.29785445, 0.95461136, -0.7326573, -0.6497063, -0.20271905, 0, 0, 0)
 shadow_enabled = true
@@ -96,6 +106,18 @@ transform = Transform3D(0.25881907, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, 0.2588
 
 [node name="Destructible3" parent="." unique_id=921394779 instance=ExtResource("4_8alel")]
 transform = Transform3D(0.25881907, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, 0.25881907, -2.749186, 2.3628683, 10.956693)
+
+[node name="Box" parent="." unique_id=249441480 instance=ExtResource("1_cobbh")]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1, -2.7081168, 6.263321, 1.7508903)
+
+[node name="Box2" parent="." unique_id=971287500 instance=ExtResource("1_cobbh")]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1, -2.9087067, 7.263323, 1.6073844)
+
+[node name="Box3" parent="." unique_id=1156125269 instance=ExtResource("1_cobbh")]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1, -2.6812387, 8.263324, 1.8231399)
+
+[node name="Box4" parent="." unique_id=1286606401 instance=ExtResource("1_cobbh")]
+transform = Transform3D(1, 0, 0, 0, 1.0000005, 0, 0, 0, 1, -2.9321594, 18.129921, 1.4704695)
 
 [connection signal="rts_mode_changed" from="TopDownCamera" to="Player" method="on_rts_mode_change"]
 [connection signal="rts_target_set" from="TopDownCamera" to="Player" method="on_rts_target_set"]

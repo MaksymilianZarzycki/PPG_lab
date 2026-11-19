@@ -19,7 +19,7 @@ radial_segments = 4
 rings = 2
 
 [node name="Projectile" type="RigidBody3D" unique_id=1266870987 node_paths=PackedStringArray("hitbox")]
-collision_layer = 0
+collision_layer = 1073741824
 continuous_cd = true
 script = ExtResource("1_nj4tp")
 damage = 2

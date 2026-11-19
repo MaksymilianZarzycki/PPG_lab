@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://brqurch57krkv"]
+
+[node name="MiniMapMarker" type="Polygon2D" unique_id=1324098998]
+polygon = PackedVector2Array(0, -3, 3, 0, 0, 3, -3, 0)

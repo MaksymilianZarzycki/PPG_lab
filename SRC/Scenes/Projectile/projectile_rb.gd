@@ -35,3 +35,6 @@ func _on_body_enter(body: Node3D):
 				queue_free()
 			elif destroy_timer:
 				destroy_timer.start()
+
+func get_marker_color() -> Color:
+	return Color(1,0,1)

@@ -18,6 +18,7 @@ height = 0.2
 height = 0.2
 
 [node name="Destructible" type="StaticBody3D" unique_id=111042658]
+collision_layer = 1073741825
 script = ExtResource("1_ey53r")
 chunk = ExtResource("2_vdmkj")
 
