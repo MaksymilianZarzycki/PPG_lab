@@ -27,7 +27,7 @@ corner_radius_bottom_left = 5
 corner_detail = 1
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_hk3cl"]
-radius = 50.0
+radius = 30.0
 
 [node name="Player" type="CharacterBody3D" unique_id=1509667205 node_paths=PackedStringArray("weapons")]
 collision_layer = 2
@@ -132,8 +132,9 @@ offset_top = -40.0
 grow_horizontal = 0
 grow_vertical = 0
 
-[node name="Minimap" parent="Hud/Control" unique_id=1996332993 instance=ExtResource("6_1wbd2")]
+[node name="Minimap" parent="Hud/Control" unique_id=1996332993 node_paths=PackedStringArray("viewport") instance=ExtResource("6_1wbd2")]
 layout_mode = 1
+viewport = NodePath("../../../MinimapArea/SubViewport")
 
 [node name="MinimapArea" type="Area3D" parent="." unique_id=1472580436]
 collision_layer = 1073741824
@@ -142,6 +143,15 @@ script = ExtResource("6_ymfoh")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MinimapArea" unique_id=1360237808]
 shape = SubResource("SphereShape3D_hk3cl")
+
+[node name="SubViewport" type="SubViewport" parent="MinimapArea" unique_id=328693319]
+size = Vector2i(150, 150)
+
+[node name="Camera3D" type="Camera3D" parent="MinimapArea/SubViewport" unique_id=1751801205]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 14, 0)
+projection = 1
+fov = 37.849285
+size = 60.0
 
 [connection signal="area_entered" from="MinimapArea" to="MinimapArea" method="_on_area_entered"]
 [connection signal="area_exited" from="MinimapArea" to="MinimapArea" method="_on_area_exited"]

@@ -2,11 +2,15 @@ extends Area3D
 
 signal mini_map_update(markers: Dictionary[Vector2, Color])
 @onready var collision_shape_3d: CollisionShape3D = $CollisionShape3D
+@onready var camera_3d: Camera3D = $SubViewport/Camera3D
 
 var detected_objects: Array[Node3D]
 var markers: Dictionary[Vector2, Color]
 
 func _physics_process(delta: float) -> void:
+	camera_3d.global_position = global_position + Vector3.UP*1000
+	camera_3d.global_rotation.y = global_rotation.y
+	
 	markers.clear()
 	for o in detected_objects:
 		var color = Color(1,1,0)

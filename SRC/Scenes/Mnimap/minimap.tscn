@@ -2,15 +2,16 @@
 
 [ext_resource type="Script" uid="uid://d4kgho4y53ivv" path="res://SRC/Scenes/Mnimap/minimap.gd" id="1_63vha"]
 [ext_resource type="PackedScene" uid="uid://brqurch57krkv" path="res://SRC/Scenes/Mnimap/mini_map_marker.tscn" id="2_kp6hu"]
+[ext_resource type="Texture2D" uid="uid://bwuf3tx5ougcg" path="res://Assets/MinimapMask.png" id="3_cvoel"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hk3cl"]
-bg_color = Color(0.049039766, 0.04903976, 0.04903975, 0.5137255)
+bg_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
 corner_radius_top_left = 75
 corner_radius_top_right = 75
 corner_radius_bottom_right = 75
 corner_radius_bottom_left = 75
 
-[node name="Minimap" type="Control" unique_id=1996332993]
+[node name="Minimap" type="Control" unique_id=1996332993 node_paths=PackedStringArray("icons", "background")]
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 3
 anchors_preset = 8
@@ -23,22 +24,46 @@ grow_vertical = 2
 script = ExtResource("1_63vha")
 marker_scene = ExtResource("2_kp6hu")
 radius = 75.0
+icons = NodePath("Panel/Icons")
+background = NodePath("Panel/Mask/Background")
 
 [node name="Panel" type="Panel" parent="." unique_id=943068710]
-custom_minimum_size = Vector2(150, 150)
+custom_minimum_size = Vector2(155, 155)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+offset_left = -75.0
+offset_top = -75.0
+offset_right = 75.0
+offset_bottom = 75.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hk3cl")
+
+[node name="Mask" type="TextureRect" parent="Panel" unique_id=321010192]
+clip_children = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -75.0
+offset_right = 75.0
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_cvoel")
+
+[node name="Background" type="TextureRect" parent="Panel/Mask" unique_id=239987547]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("3_cvoel")
 
 [node name="Icons" type="Control" parent="Panel" unique_id=685256191]
 layout_mode = 1

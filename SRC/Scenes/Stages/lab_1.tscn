@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://b2mnxb3wdqskh" path="res://SRC/Scenes/Destructible/destructible.tscn" id="4_8alel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k50j0"]
-albedo_color = Color(0.42548564, 0.7525246, 0.6178772, 1)
+albedo_color = Color(0.21072274, 0.4370718, 0.3483697, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_hk3cl"]
 material = SubResource("StandardMaterial3D_k50j0")
