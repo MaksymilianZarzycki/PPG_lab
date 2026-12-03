@@ -1,6 +1,8 @@
 class_name ProjectileLauncher
 extends Node3D
 
+@export var owner_stats: Stats
+@export var mana_cost: int = 1
 @export var colldown: float = 0.5
 @export var projectile: PackedScene
 @export var parent: Node
@@ -20,6 +22,7 @@ func shoot(direction: Vector3):
 		can_shoot = false
 		var new_projectile = projectile.instantiate()
 		new_projectile.direction = direction
+		new_projectile.owner_stats = owner_stats
 		parent.get_parent().add_child(new_projectile)
 		new_projectile.global_position = spawn_point.global_position
 		new_projectile.look_at(direction)

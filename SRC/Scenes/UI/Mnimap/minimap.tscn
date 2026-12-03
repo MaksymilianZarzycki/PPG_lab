@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dc2xrmvnwtx3c"]
 
-[ext_resource type="Script" uid="uid://d4kgho4y53ivv" path="res://SRC/Scenes/Mnimap/minimap.gd" id="1_63vha"]
-[ext_resource type="PackedScene" uid="uid://brqurch57krkv" path="res://SRC/Scenes/Mnimap/mini_map_marker.tscn" id="2_kp6hu"]
+[ext_resource type="Script" uid="uid://d4kgho4y53ivv" path="res://SRC/Scenes/UI/Mnimap/minimap.gd" id="1_63vha"]
+[ext_resource type="PackedScene" uid="uid://brqurch57krkv" path="res://SRC/Scenes/UI/Mnimap/mini_map_marker.tscn" id="2_kp6hu"]
 [ext_resource type="Texture2D" uid="uid://bwuf3tx5ougcg" path="res://Assets/MinimapMask.png" id="3_cvoel"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hk3cl"]

@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://6tbd2mumicpe"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_hk3cl"]
+height = 0.2
+radius = 0.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4ig5o"]
+transparency = 1
+albedo_color = Color(0.5137255, 0.5137255, 0.5137255, 0.49803922)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gx0c2"]
+material = SubResource("StandardMaterial3D_4ig5o")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.2
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k50j0"]
+albedo_color = Color(0.94833905, 0, 0.32254663, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6654t"]
+material = SubResource("StandardMaterial3D_k50j0")
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.18
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6654t"]
+albedo_color = Color(0.48015928, 0.21879193, 0.117777474, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_xfqqh"]
+material = SubResource("StandardMaterial3D_6654t")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.02
+radial_segments = 8
+
+[node name="StatPotion" type="RigidBody3D" unique_id=1375646970]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=519181567]
+shape = SubResource("CylinderShape3D_hk3cl")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1059849858]
+mesh = SubResource("CylinderMesh_gx0c2")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1966339768]
+mesh = SubResource("CylinderMesh_6654t")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="MeshInstance3D" unique_id=432438446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10897725, 0)
+mesh = SubResource("CylinderMesh_xfqqh")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1486634288]
+transform = Transform3D(-1.3113417e-08, 0.3, 0, -0.3, -1.3113417e-08, 0, 0, 0, 0.3, 0, 0, 0.049949914)
+text = "TEXT"

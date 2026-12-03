@@ -1,6 +1,9 @@
 extends CharacterBody3D
 
-
+@export_group("Stats")
+@export var stats: Stats
+@export var inventory: Inventory
+@export_group("Movement")
 @export var speed = 3.0
 @export var reduced_speed = 2.0
 @export var sprint_speed = 8
@@ -19,6 +22,7 @@ var current_weapon = 0
 @onready var interaction_ray: RayCast3D = $CameraPivot/InteractionRay
 @onready var label: Label = $Hud/Label
 @onready var grab_point: Node3D = $CameraPivot/InteractionRay/GrabPoint
+@onready var hurtbox: Hurtbox = $Hurtbox
 
 @onready var model: Node3D = $AnimationLibrary_Godot_Standard
 @onready var animation_player: AnimationPlayer = $AnimationLibrary_Godot_Standard/AnimationPlayer
@@ -42,16 +46,18 @@ func _ready() -> void:
 	original_collider_height = collision_shape_3d.shape.height
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	animation_player.play("Idle")
+	
+	stats.init()
+	
+	hurtbox.stats = stats
+	for weapon: ProjectileLauncher in weapons:
+		weapon.owner_stats = stats
 
 func _physics_process(delta: float) -> void:
 	
 	if rts_mode:
 		rts_movement(delta)
 	else:
-		if Input.is_action_pressed("sprint"):
-			current_speed = sprint_speed
-		else:
-			current_speed = speed
 		combat()
 		movement(delta)
 		
@@ -82,6 +88,14 @@ func change_zoom(val: float):
 	current_zoom = camera_3d.position.z
 	
 func movement(delta:float) -> void:
+	if Input.is_action_pressed("sprint") and stats.stamina > 0:
+		current_speed = sprint_speed
+		stats.change_stamina(-stats.sprint_cost * delta)
+	else: 
+		current_speed = speed
+	if not Input.is_action_pressed("sprint"):
+		stats.change_stamina(stats.sprint_cost * delta)
+			
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
@@ -117,7 +131,7 @@ func movement(delta:float) -> void:
 		if Input.is_action_pressed("crouch"):
 			animation_player.play("Crouch_Fwd")
 		else:
-			if Input.is_action_pressed("sprint"):
+			if Input.is_action_pressed("sprint") and stats.stamina > 0:
 				animation_player.play("Sprint")
 			else:
 				animation_player.play("Walk")
@@ -152,7 +166,8 @@ func combat():
 		camera_3d.position.z = current_zoom - 1
 		current_speed = reduced_speed
 		weapons[current_weapon].visible = true
-		if Input.is_action_pressed("shoot"):
+		if Input.is_action_pressed("shoot") and stats.mana > 0 and weapons[current_weapon].can_shoot:
+				stats.change_mana(-weapons[current_weapon].mana_cost)
 				weapons[current_weapon].shoot(-camera_3d.global_basis.z)
 	if Input.is_action_just_released("aim"):
 		crosshair.visible = false
@@ -174,3 +189,6 @@ func get_label() -> Label:
 	
 func get_grab_point() -> Node3D:
 	return grab_point
+
+func get_inventory():
+	return inventory

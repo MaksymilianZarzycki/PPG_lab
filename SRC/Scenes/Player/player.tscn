@@ -1,12 +1,15 @@
 [gd_scene format=3 uid="uid://c4nckhb1xykmr"]
 
 [ext_resource type="Script" uid="uid://ckr0wf0w8yhg1" path="res://SRC/Scenes/Player/player_controller.gd" id="1_twnku"]
+[ext_resource type="Resource" uid="uid://dqvfbyxop811x" path="res://SRC/Scenes/Player/player_stats.tres" id="2_h2dlc"]
 [ext_resource type="PackedScene" uid="uid://cscvedov7udpv" path="res://Addons/Godot/AnimationLibrary_Godot_Standard.glb" id="2_wq4x3"]
 [ext_resource type="PackedScene" uid="uid://d0y6frxfxhhvn" path="res://SRC/Scenes/Launcher/projectile_launcher.tscn" id="3_hxv1s"]
 [ext_resource type="PackedScene" uid="uid://cg68kl5xvwq5b" path="res://SRC/Scenes/Projectile/projectile.tscn" id="4_6xn0s"]
 [ext_resource type="PackedScene" uid="uid://64uc5bwin2c3" path="res://SRC/Scenes/Projectile/projectile_bouncy.tscn" id="5_xdfjo"]
-[ext_resource type="PackedScene" uid="uid://dc2xrmvnwtx3c" path="res://SRC/Scenes/Mnimap/minimap.tscn" id="6_1wbd2"]
-[ext_resource type="Script" uid="uid://ev4db650x8qd" path="res://SRC/Scenes/Mnimap/minimap_area.gd" id="6_ymfoh"]
+[ext_resource type="PackedScene" uid="uid://dc2xrmvnwtx3c" path="res://SRC/Scenes/UI/Mnimap/minimap.tscn" id="6_1wbd2"]
+[ext_resource type="Script" uid="uid://ev4db650x8qd" path="res://SRC/Scenes/UI/Mnimap/minimap_area.gd" id="6_ymfoh"]
+[ext_resource type="PackedScene" uid="uid://ot0mgn8eq208" path="res://SRC/Scenes/UI/Stats/stats_ui.tscn" id="9_npqr8"]
+[ext_resource type="Script" uid="uid://8su8e6ymvusd" path="res://SRC/Components/hurt_box.gd" id="10_0pc8v"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hk3cl"]
 
@@ -18,6 +21,9 @@ height = 0.5
 [sub_resource type="BoxMesh" id="BoxMesh_d07cm"]
 size = Vector3(0.1, 1, 0.2)
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_hk3cl"]
+radius = 30.0
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hk3cl"]
 bg_color = Color(1, 1, 1, 1)
 corner_radius_top_left = 5
@@ -26,14 +32,12 @@ corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 corner_detail = 1
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_hk3cl"]
-radius = 30.0
-
 [node name="Player" type="CharacterBody3D" unique_id=1509667205 node_paths=PackedStringArray("weapons")]
 collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_twnku")
-weapons = [NodePath("ProjectileLauncher"), NodePath("ProjectileLauncher2")]
+stats = ExtResource("2_h2dlc")
+weapons = [NodePath("Weapons/ProjectileLauncher"), NodePath("Weapons/ProjectileLauncher2")]
 target_distance = 0.1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=957264619]
@@ -61,27 +65,46 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 target_position = Vector3(0, -1.5, 0)
 
-[node name="ProjectileLauncher" parent="." unique_id=2078931900 node_paths=PackedStringArray("parent") instance=ExtResource("3_hxv1s")]
+[node name="Weapons" type="Node3D" parent="." unique_id=1791473915]
+
+[node name="ProjectileLauncher" parent="Weapons" unique_id=2078931900 node_paths=PackedStringArray("parent") instance=ExtResource("3_hxv1s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17819875, 1.6021976, 0)
 visible = false
 colldown = 0.1
 projectile = ExtResource("4_6xn0s")
-parent = NodePath("..")
+parent = NodePath("../..")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="ProjectileLauncher" unique_id=212024486]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Weapons/ProjectileLauncher" unique_id=212024486]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
 mesh = SubResource("CylinderMesh_hk3cl")
 
-[node name="ProjectileLauncher2" parent="." unique_id=1677939037 node_paths=PackedStringArray("parent") instance=ExtResource("3_hxv1s")]
+[node name="ProjectileLauncher2" parent="Weapons" unique_id=1677939037 node_paths=PackedStringArray("parent") instance=ExtResource("3_hxv1s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17819875, 1.6021976, 0)
 visible = false
 colldown = 0.2
 projectile = ExtResource("5_xdfjo")
-parent = NodePath("..")
+parent = NodePath("../..")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="ProjectileLauncher2" unique_id=292606462]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Weapons/ProjectileLauncher2" unique_id=292606462]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
 mesh = SubResource("BoxMesh_d07cm")
+
+[node name="MinimapArea" type="Area3D" parent="." unique_id=1472580436]
+collision_layer = 1073741824
+collision_mask = 1073741824
+script = ExtResource("6_ymfoh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MinimapArea" unique_id=1360237808]
+shape = SubResource("SphereShape3D_hk3cl")
+
+[node name="SubViewport" type="SubViewport" parent="MinimapArea" unique_id=328693319]
+size = Vector2i(150, 150)
+
+[node name="Camera3D" type="Camera3D" parent="MinimapArea/SubViewport" unique_id=1751801205]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 14, 0)
+projection = 1
+fov = 37.849285
+size = 60.0
 
 [node name="Hud" type="CanvasLayer" parent="." unique_id=62618885]
 
@@ -136,25 +159,44 @@ grow_vertical = 0
 layout_mode = 1
 viewport = NodePath("../../../MinimapArea/SubViewport")
 
-[node name="MinimapArea" type="Area3D" parent="." unique_id=1472580436]
-collision_layer = 1073741824
-collision_mask = 1073741824
-script = ExtResource("6_ymfoh")
+[node name="Stats" type="Control" parent="Hud" unique_id=692916946]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -24.0
+offset_right = 105.0
+grow_vertical = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="MinimapArea" unique_id=1360237808]
-shape = SubResource("SphereShape3D_hk3cl")
+[node name="Stats_UI" parent="Hud/Stats" unique_id=54466872 instance=ExtResource("9_npqr8")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+grow_horizontal = 0
+grow_vertical = 1
+size_flags_horizontal = 4
+size_flags_vertical = 4
+stats = ExtResource("2_h2dlc")
 
-[node name="SubViewport" type="SubViewport" parent="MinimapArea" unique_id=328693319]
-size = Vector2i(150, 150)
+[node name="StaminaDepleteTimer" type="Timer" parent="." unique_id=834075076]
 
-[node name="Camera3D" type="Camera3D" parent="MinimapArea/SubViewport" unique_id=1751801205]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 14, 0)
-projection = 1
-fov = 37.849285
-size = 60.0
+[node name="Hurtbox" type="Area3D" parent="." unique_id=653269803]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("10_0pc8v")
+metadata/_custom_type_script = "uid://8su8e6ymvusd"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=983468888]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_hk3cl")
 
 [connection signal="area_entered" from="MinimapArea" to="MinimapArea" method="_on_area_entered"]
 [connection signal="area_exited" from="MinimapArea" to="MinimapArea" method="_on_area_exited"]
 [connection signal="body_entered" from="MinimapArea" to="MinimapArea" method="_on_body_entered"]
 [connection signal="body_exited" from="MinimapArea" to="MinimapArea" method="_on_body_exited"]
 [connection signal="mini_map_update" from="MinimapArea" to="Hud/Control/Minimap" method="_on_minimap_area_mini_map_update"]
+[connection signal="timeout" from="StaminaDepleteTimer" to="." method="_on_stamina_deplete_timer_timeout"]

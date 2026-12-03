@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dna40kkcni4rj"]
+
+[ext_resource type="Script" uid="uid://bmlklqsv1dpty" path="res://SRC/Scenes/StatChangeArea/stat_change_area.gd" id="1_v2eb1"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_hk3cl"]
+height = 0.2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gx0c2"]
+height = 0.2
+
+[node name="StatChangeArea" type="Area3D" unique_id=2092657452]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_v2eb1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1394530506]
+shape = SubResource("CylinderShape3D_hk3cl")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1684164598]
+mesh = SubResource("CylinderMesh_gx0c2")
+
+[node name="CooldownTimer" type="Timer" parent="." unique_id=925254649]
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1894393279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5635076, 0)
+billboard = 1
+text = "TEXT"
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
+[connection signal="timeout" from="CooldownTimer" to="." method="_on_cooldown_timer_timeout"]

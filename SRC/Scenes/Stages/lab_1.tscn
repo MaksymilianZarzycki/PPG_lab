@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://i4n3p8crxy7r" path="res://SRC/Scenes/Target/target.tscn" id="3_8alel"]
 [ext_resource type="PackedScene" uid="uid://cbdkjdnr5gree" path="res://SRC/Scenes/TopDownCamera/top_down_camera.tscn" id="3_d07cm"]
 [ext_resource type="PackedScene" uid="uid://b2mnxb3wdqskh" path="res://SRC/Scenes/Destructible/destructible.tscn" id="4_8alel"]
+[ext_resource type="PackedScene" uid="uid://dna40kkcni4rj" path="res://SRC/Scenes/StatChangeArea/stat_change_area.tscn" id="6_k2bdc"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k50j0"]
 albedo_color = Color(0.21072274, 0.4370718, 0.3483697, 1)
@@ -118,6 +119,25 @@ transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1, -2.6812387, 8.263324,
 
 [node name="Box4" parent="." unique_id=1286606401 instance=ExtResource("1_cobbh")]
 transform = Transform3D(1, 0, 0, 0, 1.0000005, 0, 0, 0, 1, -2.9321594, 18.129921, 1.4704695)
+
+[node name="StatChangeArea" parent="." unique_id=2092657452 instance=ExtResource("6_k2bdc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.031428, 0.6, -20.267342)
+cooldown = 0.2
+
+[node name="StatChangeArea2" parent="." unique_id=1032925783 instance=ExtResource("6_k2bdc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9713907, 0.6, -20.297182)
+stat = 1
+cooldown = 0.2
+
+[node name="StatChangeArea3" parent="." unique_id=225066054 instance=ExtResource("6_k2bdc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6829183, 0.6, -20.2836)
+stat = 2
+cooldown = 0.2
+
+[node name="StatChangeArea4" parent="." unique_id=570622436 instance=ExtResource("6_k2bdc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8752296, 0.6, -22.28892)
+amount = -1.0
+cooldown = 0.2
 
 [connection signal="rts_mode_changed" from="TopDownCamera" to="Player" method="on_rts_mode_change"]
 [connection signal="rts_target_set" from="TopDownCamera" to="Player" method="on_rts_target_set"]
