@@ -33,6 +33,7 @@ var original_collider_height : float
 var current_zoom: float
 var current_speed: float
 var interaction_target: Interactable
+var can_move: bool
 
 @export_group("RTS movement")
 var rts_mode:bool
@@ -55,19 +56,20 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	
-	if rts_mode:
-		rts_movement(delta)
-	else:
-		combat()
-		movement(delta)
-		
-		if Input.is_action_pressed("interact"):
-			if interaction_target:
-				interaction_target.interact(self)
-			elif interaction_ray.is_colliding() and interaction_ray.get_collider() is Interactable:
-				interaction_target = interaction_ray.get_collider()
-		if Input.is_action_just_released("interact"):
-			interaction_target = null
+	if can_move:
+		if rts_mode:
+			rts_movement(delta)
+		else:
+			combat()
+			movement(delta)
+			
+			if Input.is_action_pressed("interact"):
+				if interaction_target:
+					interaction_target.interact(self)
+				elif interaction_ray.is_colliding() and interaction_ray.get_collider() is Interactable:
+					interaction_target = interaction_ray.get_collider()
+			if Input.is_action_just_released("interact"):
+				interaction_target = null
 			
 	move_and_slide()
 	
@@ -90,7 +92,8 @@ func change_zoom(val: float):
 func movement(delta:float) -> void:
 	if Input.is_action_pressed("sprint") and stats.stamina > 0:
 		current_speed = sprint_speed
-		stats.change_stamina(-stats.sprint_cost * delta)
+		if velocity.length() > 0:
+			stats.change_stamina(-stats.sprint_cost * delta)
 	else: 
 		current_speed = speed
 	if not Input.is_action_pressed("sprint"):

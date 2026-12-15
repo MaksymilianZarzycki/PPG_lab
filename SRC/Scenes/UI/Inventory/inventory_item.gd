@@ -1,3 +1,4 @@
+class_name InventoryUIItem
 extends Control
 
 @onready var name_label: Label = $PanelContainer/MarginContainer/HBoxContainer/NameLabel

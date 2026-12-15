@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cbdkjdnr5gree" path="res://SRC/Scenes/TopDownCamera/top_down_camera.tscn" id="3_d07cm"]
 [ext_resource type="PackedScene" uid="uid://b2mnxb3wdqskh" path="res://SRC/Scenes/Destructible/destructible.tscn" id="4_8alel"]
 [ext_resource type="PackedScene" uid="uid://dna40kkcni4rj" path="res://SRC/Scenes/StatChangeArea/stat_change_area.tscn" id="6_k2bdc"]
+[ext_resource type="PackedScene" uid="uid://6tbd2mumicpe" path="res://SRC/Scenes/Items/StatPotion/stat_potion.tscn" id="7_c0ktn"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k50j0"]
 albedo_color = Color(0.21072274, 0.4370718, 0.3483697, 1)
@@ -47,6 +48,15 @@ transform = Transform3D(1.4142135, 0, -1.4142135, 0, 2, 0, 1.4142135, 0, 1.41421
 mesh = SubResource("BoxMesh_gx0c2")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube2" unique_id=380872670]
+shape = SubResource("BoxShape3D_k50j0")
+
+[node name="Cube7" type="StaticBody3D" parent="." unique_id=1883927377]
+transform = Transform3D(1.9951673, 0, -0.13895255, 0, 2, 0, 0.13895255, 0, 1.9951673, -6.864676, 0.11674762, -14.47996)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cube7" unique_id=1347289851]
+mesh = SubResource("BoxMesh_gx0c2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube7" unique_id=192766819]
 shape = SubResource("BoxShape3D_k50j0")
 
 [node name="Cube3" type="StaticBody3D" parent="." unique_id=660165062]
@@ -138,6 +148,15 @@ cooldown = 0.2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8752296, 0.6, -22.28892)
 amount = -1.0
 cooldown = 0.2
+
+[node name="StatPotion" parent="." unique_id=1375646970 instance=ExtResource("7_c0ktn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1159844, 1.2167478, -14.799243)
+
+[node name="StatPotion2" parent="." unique_id=1902024511 instance=ExtResource("7_c0ktn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3057895, 1.2167476, -14.540847)
+
+[node name="StatPotion3" parent="." unique_id=388567948 instance=ExtResource("7_c0ktn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.994624, 1.2167475, -14.167421)
 
 [connection signal="rts_mode_changed" from="TopDownCamera" to="Player" method="on_rts_mode_change"]
 [connection signal="rts_target_set" from="TopDownCamera" to="Player" method="on_rts_target_set"]

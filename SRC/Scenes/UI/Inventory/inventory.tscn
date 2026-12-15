@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://nby4qq1uvvvq"]
 
 [ext_resource type="PackedScene" uid="uid://c87whoo5bhb0w" path="res://SRC/Scenes/UI/Inventory/inventory_item.tscn" id="1_5mygl"]
+[ext_resource type="Script" uid="uid://cimxv313jskcq" path="res://SRC/Scenes/UI/Inventory/inventory_ui.gd" id="1_kc8ib"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_hk3cl"]
 font_size = 20
@@ -16,6 +17,8 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+script = ExtResource("1_kc8ib")
+item_scene = ExtResource("1_5mygl")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=910400724]
 custom_minimum_size = Vector2(300, 500)
@@ -69,10 +72,10 @@ layout_mode = 2
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1891632872]
+[node name="ItemContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1891632872]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="InventoryItem" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1641575766 instance=ExtResource("1_5mygl")]
+[node name="InventoryItem" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ItemContainer" unique_id=1641575766 instance=ExtResource("1_5mygl")]
 layout_mode = 2

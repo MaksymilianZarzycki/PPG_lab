@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ckr0wf0w8yhg1" path="res://SRC/Scenes/Player/player_controller.gd" id="1_twnku"]
 [ext_resource type="Resource" uid="uid://dqvfbyxop811x" path="res://SRC/Scenes/Player/player_stats.tres" id="2_h2dlc"]
 [ext_resource type="PackedScene" uid="uid://cscvedov7udpv" path="res://Addons/Godot/AnimationLibrary_Godot_Standard.glb" id="2_wq4x3"]
+[ext_resource type="Resource" uid="uid://doqljlworbrmv" path="res://SRC/Scenes/Player/player_inventory.tres" id="3_0h2i8"]
 [ext_resource type="PackedScene" uid="uid://d0y6frxfxhhvn" path="res://SRC/Scenes/Launcher/projectile_launcher.tscn" id="3_hxv1s"]
 [ext_resource type="PackedScene" uid="uid://cg68kl5xvwq5b" path="res://SRC/Scenes/Projectile/projectile.tscn" id="4_6xn0s"]
 [ext_resource type="PackedScene" uid="uid://64uc5bwin2c3" path="res://SRC/Scenes/Projectile/projectile_bouncy.tscn" id="5_xdfjo"]
@@ -10,6 +11,7 @@
 [ext_resource type="Script" uid="uid://ev4db650x8qd" path="res://SRC/Scenes/UI/Mnimap/minimap_area.gd" id="6_ymfoh"]
 [ext_resource type="PackedScene" uid="uid://ot0mgn8eq208" path="res://SRC/Scenes/UI/Stats/stats_ui.tscn" id="9_npqr8"]
 [ext_resource type="Script" uid="uid://8su8e6ymvusd" path="res://SRC/Components/hurt_box.gd" id="10_0pc8v"]
+[ext_resource type="PackedScene" uid="uid://nby4qq1uvvvq" path="res://SRC/Scenes/UI/Inventory/inventory.tscn" id="10_qyg6j"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hk3cl"]
 
@@ -37,6 +39,7 @@ collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_twnku")
 stats = ExtResource("2_h2dlc")
+inventory = ExtResource("3_0h2i8")
 weapons = [NodePath("Weapons/ProjectileLauncher"), NodePath("Weapons/ProjectileLauncher2")]
 target_distance = 0.1
 
@@ -55,7 +58,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
 
 [node name="InteractionRay" type="RayCast3D" parent="CameraPivot" unique_id=2091455631]
 target_position = Vector3(0, 0, -3)
-collision_mask = 2155872257
+collision_mask = 2147483649
+hit_from_inside = true
 collide_with_areas = true
 
 [node name="GrabPoint" type="Node3D" parent="CameraPivot/InteractionRay" unique_id=1449427777]
@@ -181,6 +185,10 @@ grow_vertical = 1
 size_flags_horizontal = 4
 size_flags_vertical = 4
 stats = ExtResource("2_h2dlc")
+
+[node name="Inventory" parent="Hud" unique_id=1099648837 node_paths=PackedStringArray("player") instance=ExtResource("10_qyg6j")]
+player = NodePath("../..")
+inventory = ExtResource("3_0h2i8")
 
 [node name="StaminaDepleteTimer" type="Timer" parent="." unique_id=834075076]
 
