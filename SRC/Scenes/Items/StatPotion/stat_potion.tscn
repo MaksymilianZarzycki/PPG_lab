@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://6tbd2mumicpe"]
 
 [ext_resource type="Script" uid="uid://dhdra571dcmei" path="res://SRC/Scenes/Items/StatPotion/stat_potion.gd" id="1_6654t"]
-[ext_resource type="Resource" uid="uid://dx08xq8icjkgh" path="res://SRC/Scenes/Items/StatPotion/potion.tres" id="2_qo05x"]
 [ext_resource type="Script" uid="uid://wqj1xrdv8ofv" path="res://SRC/Components/interactable.gd" id="2_xfqqh"]
+[ext_resource type="AudioStream" uid="uid://dxlmnewx6ykrl" path="res://Assets/Audio/pickup.mp3" id="4_pbkh1"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_hk3cl"]
 height = 0.2
@@ -42,7 +42,6 @@ radius = 0.06
 [node name="StatPotion" type="RigidBody3D" unique_id=1375646970]
 collision_layer = 1073741825
 script = ExtResource("1_6654t")
-item = ExtResource("2_qo05x")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=519181567]
 shape = SubResource("CylinderShape3D_hk3cl")
@@ -58,17 +57,24 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10897725, 0)
 mesh = SubResource("CylinderMesh_xfqqh")
 
 [node name="Label3D" type="Label3D" parent="." unique_id=1486634288]
-transform = Transform3D(-1.3113417e-08, 0.3, 0, -0.3, -1.3113417e-08, 0, 0, 0, 0.3, 0, 0, 0.049949914)
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0.2, 0)
+billboard = 1
 text = "TEXT"
 
 [node name="Interactable" type="Area3D" parent="." unique_id=1856086380]
 collision_layer = 2147483648
 collision_mask = 2147483648
 collision_priority = 5.0
+monitoring = false
 script = ExtResource("2_xfqqh")
 metadata/_custom_type_script = "uid://wqj1xrdv8ofv"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable" unique_id=215683584]
 shape = SubResource("CylinderShape3D_qo05x")
 
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=369578708]
+stream = ExtResource("4_pbkh1")
+volume_db = -30.0
+
 [connection signal="interaction" from="Interactable" to="." method="_on_interactable_interaction"]
+[connection signal="finished" from="AudioStreamPlayer3D" to="." method="_on_audio_stream_player_3d_finished"]

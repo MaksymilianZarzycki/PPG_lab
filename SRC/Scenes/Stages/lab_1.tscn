@@ -6,7 +6,12 @@
 [ext_resource type="PackedScene" uid="uid://cbdkjdnr5gree" path="res://SRC/Scenes/TopDownCamera/top_down_camera.tscn" id="3_d07cm"]
 [ext_resource type="PackedScene" uid="uid://b2mnxb3wdqskh" path="res://SRC/Scenes/Destructible/destructible.tscn" id="4_8alel"]
 [ext_resource type="PackedScene" uid="uid://dna40kkcni4rj" path="res://SRC/Scenes/StatChangeArea/stat_change_area.tscn" id="6_k2bdc"]
-[ext_resource type="PackedScene" uid="uid://6tbd2mumicpe" path="res://SRC/Scenes/Items/StatPotion/stat_potion.tscn" id="7_c0ktn"]
+[ext_resource type="PackedScene" uid="uid://coibxrpobqcu4" path="res://SRC/Scenes/Items/StatPotion/health/health_potion.tscn" id="7_u40ca"]
+[ext_resource type="PackedScene" uid="uid://bdkkk2tdro4r0" path="res://SRC/Scenes/Items/StatPotion/mana/mana_potion.tscn" id="8_tlf4r"]
+[ext_resource type="PackedScene" uid="uid://d2sjlx8jn22t6" path="res://SRC/Scenes/ItemSpawner/item_spawner.tscn" id="9_tlf4r"]
+[ext_resource type="Script" uid="uid://6rd81sgracqq" path="res://SRC/Components/item.gd" id="10_mecrx"]
+[ext_resource type="Resource" uid="uid://ddtyeug5ebpst" path="res://SRC/Scenes/Items/StatPotion/mana/mana_potion.tres" id="11_s5dwu"]
+[ext_resource type="Resource" uid="uid://dminl0ur1dgq6" path="res://SRC/Scenes/Items/StatPotion/health/health_potion.tres" id="12_pja3b"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k50j0"]
 albedo_color = Color(0.21072274, 0.4370718, 0.3483697, 1)
@@ -149,14 +154,101 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8752296, 0.6, -22.28892)
 amount = -1.0
 cooldown = 0.2
 
-[node name="StatPotion" parent="." unique_id=1375646970 instance=ExtResource("7_c0ktn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1159844, 1.2167478, -14.799243)
+[node name="HealthPotion" parent="." unique_id=1375646970 instance=ExtResource("7_u40ca")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2525406, 1.2167476, -13.776301)
 
-[node name="StatPotion2" parent="." unique_id=1902024511 instance=ExtResource("7_c0ktn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3057895, 1.2167476, -14.540847)
+[node name="HealthPotion2" parent="." unique_id=981793909 instance=ExtResource("7_u40ca")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1049185, 1.2167476, -13.96096)
 
-[node name="StatPotion3" parent="." unique_id=388567948 instance=ExtResource("7_c0ktn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.994624, 1.2167475, -14.167421)
+[node name="HealthPotion3" parent="." unique_id=1120234342 instance=ExtResource("7_u40ca")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.33505, 1.2167476, -14.013007)
+
+[node name="HealthPotion4" parent="." unique_id=928370886 instance=ExtResource("7_u40ca")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.461091, 1.2167476, -13.789427)
+
+[node name="ManaPotion" parent="." unique_id=418709734 instance=ExtResource("8_tlf4r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.015981, 1.2167476, -15.133253)
+
+[node name="ManaPotion2" parent="." unique_id=934268269 instance=ExtResource("8_tlf4r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.024884, 1.2167476, -15.301369)
+
+[node name="ManaPotion3" parent="." unique_id=1437845066 instance=ExtResource("8_tlf4r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2471256, 1.2167476, -15.119705)
+
+[node name="ManaPotion4" parent="." unique_id=1303342667 instance=ExtResource("8_tlf4r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.194764, 1.2167476, -15.257571)
+
+[node name="ItemSpawner" parent="." unique_id=1372849423 node_paths=PackedStringArray("positions") instance=ExtResource("9_tlf4r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.713772, 1.1167479, -14.52253)
+positions = [NodePath("Marker3D"), NodePath("Marker3D2"), NodePath("Marker3D3"), NodePath("Marker3D4"), NodePath("Marker3D5"), NodePath("Marker3D6"), NodePath("Marker3D7"), NodePath("Marker3D8"), NodePath("Marker3D9"), NodePath("Marker3D10"), NodePath("Marker3D11"), NodePath("Marker3D12")]
+items = Dictionary[ExtResource("10_mecrx"), int]({
+null: 10,
+ExtResource("11_s5dwu"): 4,
+ExtResource("12_pja3b"): 1
+})
+
+[node name="Cube8" type="StaticBody3D" parent="ItemSpawner" unique_id=162066980]
+transform = Transform3D(1.9951673, 0, -0.13895255, 0, 2, 0, 0.13895255, 0, 1.9951673, -0.07037163, -1.0000002, 0.04256916)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ItemSpawner/Cube8" unique_id=66593743]
+mesh = SubResource("BoxMesh_gx0c2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ItemSpawner/Cube8" unique_id=1690597765]
+shape = SubResource("BoxShape3D_k50j0")
+
+[node name="Cube9" type="StaticBody3D" parent="ItemSpawner" unique_id=376297881]
+transform = Transform3D(1.5989232, 0, 1.2014344, 0, 2, 0, -1.2014344, 0, 1.5989232, -2.4442139, -1.0000002, -3.8039398)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ItemSpawner/Cube9" unique_id=954119052]
+mesh = SubResource("BoxMesh_gx0c2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ItemSpawner/Cube9" unique_id=468195680]
+shape = SubResource("BoxShape3D_k50j0")
+
+[node name="Cube10" type="StaticBody3D" parent="ItemSpawner" unique_id=1974384285]
+transform = Transform3D(1.0328677, 0, -1.7126542, 0, 2, 0, 1.7126542, 0, 1.0328677, -2.0112343, -1.0000002, 3.1403942)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ItemSpawner/Cube10" unique_id=1525314604]
+mesh = SubResource("BoxMesh_gx0c2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ItemSpawner/Cube10" unique_id=696119288]
+shape = SubResource("BoxShape3D_k50j0")
+
+[node name="Marker3D" type="Marker3D" parent="ItemSpawner" unique_id=1476119312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2761593, 0, -3.9888191)
+
+[node name="Marker3D2" type="Marker3D" parent="ItemSpawner" unique_id=699774344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.612011, 0, -3.0044556)
+
+[node name="Marker3D3" type="Marker3D" parent="ItemSpawner" unique_id=1371585056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.612011, 0, -3.8304691)
+
+[node name="Marker3D4" type="Marker3D" parent="ItemSpawner" unique_id=166569214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7641907, 0, -3.4524117)
+
+[node name="Marker3D5" type="Marker3D" parent="ItemSpawner" unique_id=216171329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5486908, 0, -0.4494419)
+
+[node name="Marker3D6" type="Marker3D" parent="ItemSpawner" unique_id=228109073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5486908, 0, 0.78279686)
+
+[node name="Marker3D7" type="Marker3D" parent="ItemSpawner" unique_id=1205067167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7147903, 0, 2.5632067)
+
+[node name="Marker3D8" type="Marker3D" parent="ItemSpawner" unique_id=85717320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4189892, 0, 2.9072762)
+
+[node name="Marker3D9" type="Marker3D" parent="ItemSpawner" unique_id=1993117868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4189892, 0, 3.8526926)
+
+[node name="Marker3D10" type="Marker3D" parent="ItemSpawner" unique_id=282457083]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2779312, -0.57249236, 0.06468868)
+
+[node name="Marker3D11" type="Marker3D" parent="ItemSpawner" unique_id=95897635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2779312, -0.57249236, 0.5301285)
+
+[node name="Marker3D12" type="Marker3D" parent="ItemSpawner" unique_id=1061488851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2779312, -0.57249236, 0.5301285)
 
 [connection signal="rts_mode_changed" from="TopDownCamera" to="Player" method="on_rts_mode_change"]
 [connection signal="rts_target_set" from="TopDownCamera" to="Player" method="on_rts_target_set"]

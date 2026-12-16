@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://coibxrpobqcu4"]
+
+[ext_resource type="PackedScene" uid="uid://6tbd2mumicpe" path="res://SRC/Scenes/Items/StatPotion/stat_potion.tscn" id="1_ullfh"]
+[ext_resource type="Resource" uid="uid://b635sww6omn7v" path="res://SRC/Scenes/Items/StatPotion/health/health_potion.tres" id="2_ytfen"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wwrvd"]
+transparency = 1
+albedo_color = Color(0.8784314, 0, 0.34901962, 0.74509805)
+
+[node name="HealthPotion" unique_id=1375646970 instance=ExtResource("1_ullfh")]
+item = ExtResource("2_ytfen")
+
+[node name="MeshInstance3D3" parent="MeshInstance3D" parent_id_path=PackedInt32Array(1059849858) index="0" unique_id=1966339768]
+surface_material_override/0 = SubResource("StandardMaterial3D_wwrvd")

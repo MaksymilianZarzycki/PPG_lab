@@ -187,6 +187,7 @@ size_flags_vertical = 4
 stats = ExtResource("2_h2dlc")
 
 [node name="Inventory" parent="Hud" unique_id=1099648837 node_paths=PackedStringArray("player") instance=ExtResource("10_qyg6j")]
+visible = false
 player = NodePath("../..")
 inventory = ExtResource("3_0h2i8")
 
@@ -201,6 +202,10 @@ metadata/_custom_type_script = "uid://8su8e6ymvusd"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=983468888]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_hk3cl")
+
+[node name="AudioListener3D" type="AudioListener3D" parent="." unique_id=517362837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6817389, 0)
+current = true
 
 [connection signal="area_entered" from="MinimapArea" to="MinimapArea" method="_on_area_entered"]
 [connection signal="area_exited" from="MinimapArea" to="MinimapArea" method="_on_area_exited"]

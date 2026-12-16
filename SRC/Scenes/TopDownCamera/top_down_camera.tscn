@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cbdkjdnr5gree"]
 
 [ext_resource type="Script" uid="uid://h0woucuxlx24" path="res://SRC/Scenes/TopDownCamera/top_down_camera.gd" id="1_w3u7s"]
+[ext_resource type="PackedScene" uid="uid://dosejvsf38acx" path="res://SRC/Scenes/TopDownCamera/SpawnMenu/spawn_menu.tscn" id="2_3vagk"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gx0c2"]
 shading_mode = 0
@@ -23,3 +24,15 @@ target_position = Vector3(0, -50, 0)
 [node name="DebugPoint" type="MeshInstance3D" parent="." unique_id=1409053525]
 top_level = true
 mesh = SubResource("SphereMesh_hk3cl")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1097603037]
+
+[node name="SpawnMenu" parent="CanvasLayer" unique_id=1615120269 instance=ExtResource("2_3vagk")]
+visible = false
+offset_left = 0.0
+offset_bottom = 0.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[connection signal="spawn_end" from="." to="CanvasLayer/SpawnMenu" method="on_spawn_end"]
+[connection signal="spawn_start" from="CanvasLayer/SpawnMenu" to="." method="on_spawn_start"]

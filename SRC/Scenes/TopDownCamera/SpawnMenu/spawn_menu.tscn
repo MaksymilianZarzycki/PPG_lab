@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://dosejvsf38acx"]
+
+[ext_resource type="Script" uid="uid://2g1816ma2rkf" path="res://SRC/Scenes/TopDownCamera/SpawnMenu/spawn_menu.gd" id="1_y2brv"]
+[ext_resource type="Script" uid="uid://6rd81sgracqq" path="res://SRC/Components/item.gd" id="2_1edg3"]
+[ext_resource type="Resource" uid="uid://dminl0ur1dgq6" path="res://SRC/Scenes/Items/StatPotion/health/health_potion.tres" id="3_m5mvl"]
+[ext_resource type="Resource" uid="uid://ddtyeug5ebpst" path="res://SRC/Scenes/Items/StatPotion/mana/mana_potion.tres" id="4_wh0jd"]
+[ext_resource type="PackedScene" uid="uid://cn4shk8wq5itg" path="res://SRC/Scenes/TopDownCamera/SpawnMenu/spawn_menu_item.tscn" id="5_gpkpq"]
+
+[node name="SpawnMenu" type="Control" unique_id=1615120269]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+script = ExtResource("1_y2brv")
+item_list = Array[ExtResource("2_1edg3")]([ExtResource("3_m5mvl"), ExtResource("4_wh0jd")])
+menu_item_scene = ExtResource("5_gpkpq")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=2120412448]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -326.0
+offset_right = -205.0
+offset_bottom = 23.0
+grow_horizontal = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Label" type="Label" parent="PanelContainer" unique_id=1677116233]
+layout_mode = 2
+text = "Selected: NONE"
+horizontal_alignment = 1
+
+[node name="FoldableContainer" type="FoldableContainer" parent="." unique_id=611036120]
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(200, -1)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -200.0
+offset_bottom = 24.0
+grow_horizontal = 0
+size_flags_vertical = 4
+folded = true
+title_alignment = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="FoldableContainer" unique_id=1827319312]
+visible = false
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(200, -1)
+layout_mode = 2

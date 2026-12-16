@@ -1,3 +1,4 @@
+class_name Player
 extends CharacterBody3D
 
 @export_group("Stats")
@@ -33,7 +34,7 @@ var original_collider_height : float
 var current_zoom: float
 var current_speed: float
 var interaction_target: Interactable
-var can_move: bool
+var can_move: bool = true
 
 @export_group("RTS movement")
 var rts_mode:bool
@@ -79,10 +80,11 @@ func _input(event):
 		rotate_y(-event.relative.x * mouse_sensitivity)
 		camera_pivot.rotate_x(-event.relative.y * mouse_sensitivity)
 		camera_pivot.rotation.x = clampf(camera_pivot.rotation.x, -deg_to_rad(70), deg_to_rad(70))
-	if event.is_action_pressed("camera_zoom_in"):
-		change_zoom(-1)
-	if event.is_action_pressed("camera_zoom_out"):
-		change_zoom(1)
+	if can_move:
+		if event.is_action_pressed("camera_zoom_in"):
+			change_zoom(-1)
+		if event.is_action_pressed("camera_zoom_out"):
+			change_zoom(1)
 
 func change_zoom(val: float):
 	camera_3d.position.z += val

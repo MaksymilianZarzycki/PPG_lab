@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PotionItem" format=3 uid="uid://ddtyeug5ebpst"]
+
+[ext_resource type="Script" uid="uid://df5wrpvui3uj6" path="res://SRC/Scenes/Items/StatPotion/potion_item.gd" id="1_2874x"]
+
+[resource]
+script = ExtResource("1_2874x")
+stat = 1
+name = "Mana Potion"
+value = 10
+world_scene_path = "uid://bdkkk2tdro4r0"
+metadata/_custom_type_script = "uid://df5wrpvui3uj6"

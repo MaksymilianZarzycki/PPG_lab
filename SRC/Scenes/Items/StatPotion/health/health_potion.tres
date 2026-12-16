@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PotionItem" format=3 uid="uid://dminl0ur1dgq6"]
+
+[ext_resource type="Script" uid="uid://df5wrpvui3uj6" path="res://SRC/Scenes/Items/StatPotion/potion_item.gd" id="1_lyb7d"]
+
+[resource]
+script = ExtResource("1_lyb7d")
+name = "Health Potion"
+value = 10
+world_scene_path = "uid://coibxrpobqcu4"
+metadata/_custom_type_script = "uid://df5wrpvui3uj6"

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bdkkk2tdro4r0"]
+
+[ext_resource type="PackedScene" uid="uid://6tbd2mumicpe" path="res://SRC/Scenes/Items/StatPotion/stat_potion.tscn" id="1_dwq22"]
+[ext_resource type="Resource" uid="uid://ddtyeug5ebpst" path="res://SRC/Scenes/Items/StatPotion/mana/mana_potion.tres" id="2_r4drn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r4drn"]
+transparency = 1
+albedo_color = Color(0.29803923, 0, 1, 0.7764706)
+
+[node name="ManaPotion" unique_id=1375646970 instance=ExtResource("1_dwq22")]
+item = ExtResource("2_r4drn")
+
+[node name="MeshInstance3D3" parent="MeshInstance3D" parent_id_path=PackedInt32Array(1059849858) index="0" unique_id=1966339768]
+surface_material_override/0 = SubResource("StandardMaterial3D_r4drn")

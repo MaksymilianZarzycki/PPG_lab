@@ -4,6 +4,7 @@ extends Control
 @export var inventory: Inventory
 @export var item_scene: PackedScene
 @onready var item_container: VBoxContainer = $PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ItemContainer
+@onready var money_label: Label = $PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/MoneyLabel
 
 
 func _ready() -> void:
@@ -25,5 +26,13 @@ func on_inventory_update():
 		var new_item: InventoryUIItem = item_scene.instantiate()
 		item_container.add_child(new_item)
 		new_item.name_label.text = item.name
-		new_item.value_label.text = str(item.value) + "$"
+		new_item.value_label.text = "$"+str(item.value)
+		new_item.item_drop.connect(on_item_drop.bind(item))
+		new_item.item_use.connect(on_item_use.bind(item))
+	money_label.text = "$: " + str(inventory.money)
 		
+func on_item_drop(item: Item):
+	inventory.drop_item(item,player.get_parent(),player.global_position - player.basis.z)
+
+func on_item_use(item: Item):
+	item.use(inventory, player)

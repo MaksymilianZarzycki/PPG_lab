@@ -1,7 +1,27 @@
 class_name InventoryUIItem
 extends Control
 
-@onready var name_label: Label = $PanelContainer/MarginContainer/HBoxContainer/NameLabel
-@onready var value_label: Label = $PanelContainer/MarginContainer/HBoxContainer/ValueLabel
-@onready var use_button: Button = $PanelContainer/MarginContainer/HBoxContainer/UseButton
-@onready var drop_button: Button = $PanelContainer/MarginContainer/HBoxContainer/DropButton
+signal item_use()
+signal item_drop()
+
+@export var name_label: Label
+@export var value_label: Label
+@export var use_button: Button
+@export var drop_button: Button
+@export var buttons: PanelContainer
+
+
+func _on_mouse_entered():
+	buttons.show()
+
+func _on_mouse_exited():
+	buttons.hide()
+
+
+
+func _on_use_button_pressed() -> void:
+	item_use.emit()
+
+
+func _on_drop_button_pressed() -> void:
+	item_drop.emit()
