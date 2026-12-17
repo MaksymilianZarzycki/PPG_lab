@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Inventory" format=3 uid="uid://bc0sbbbj5qil1"]
+
+[ext_resource type="Script" uid="uid://dmhoqjg3jtoig" path="res://SRC/Components/inventory.gd" id="1_cx0l1"]
+[ext_resource type="Script" uid="uid://6rd81sgracqq" path="res://SRC/Components/item.gd" id="1_yi0u5"]
+[ext_resource type="Resource" uid="uid://dminl0ur1dgq6" path="res://SRC/Scenes/Items/StatPotion/health/health_potion.tres" id="2_k0p6w"]
+[ext_resource type="Resource" uid="uid://ddtyeug5ebpst" path="res://SRC/Scenes/Items/StatPotion/mana/mana_potion.tres" id="3_vas4p"]
+
+[resource]
+script = ExtResource("1_cx0l1")
+items = Dictionary[ExtResource("1_yi0u5"), int]({
+ExtResource("2_k0p6w"): 10,
+ExtResource("3_vas4p"): 10
+})
+metadata/_custom_type_script = "uid://dmhoqjg3jtoig"

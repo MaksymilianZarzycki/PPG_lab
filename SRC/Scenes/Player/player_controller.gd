@@ -13,6 +13,7 @@ extends CharacterBody3D
 @export var mouse_sensitivity = 0.01
 
 @export var weapons: Array[ProjectileLauncher]
+@export var hud: CanvasLayer
 var current_weapon = 0
 #@export_group("Nodes")
 
@@ -21,14 +22,14 @@ var current_weapon = 0
 @onready var collision_shape_3d: CollisionShape3D = $CollisionShape3D
 @onready var ground_ray: RayCast3D = $GroundRay
 @onready var interaction_ray: RayCast3D = $CameraPivot/InteractionRay
-@onready var label: Label = $Hud/Label
 @onready var grab_point: Node3D = $CameraPivot/InteractionRay/GrabPoint
 @onready var hurtbox: Hurtbox = $Hurtbox
 
 @onready var model: Node3D = $AnimationLibrary_Godot_Standard
 @onready var animation_player: AnimationPlayer = $AnimationLibrary_Godot_Standard/AnimationPlayer
 
-@onready var crosshair: Control = $Hud/Crosshair
+var label: Label
+var crosshair: Control
 
 var original_collider_height : float
 var current_zoom: float
@@ -48,6 +49,8 @@ func _ready() -> void:
 	original_collider_height = collision_shape_3d.shape.height
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	animation_player.play("Idle")
+	label = hud.get_node("Label")
+	crosshair = hud.get_node("Crosshair")
 	
 	stats.init()
 	
@@ -69,8 +72,13 @@ func _physics_process(delta: float) -> void:
 					interaction_target.interact(self)
 				elif interaction_ray.is_colliding() and interaction_ray.get_collider() is Interactable:
 					interaction_target = interaction_ray.get_collider()
-			if Input.is_action_just_released("interact"):
-				interaction_target = null
+	else:
+		velocity.x = move_toward(velocity.x, 0, current_speed)
+		velocity.z = move_toward(velocity.z, 0, current_speed)
+		animation_player.play("Idle")
+		
+	if Input.is_action_just_released("interact"):
+		interaction_target = null
 			
 	move_and_slide()
 	

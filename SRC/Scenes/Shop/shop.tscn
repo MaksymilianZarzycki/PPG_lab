@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://byl8yxkf0yhrm"]
+
+[ext_resource type="Script" uid="uid://diurb1lyehmc2" path="res://SRC/Scenes/Shop/shop.gd" id="1_1aiv4"]
+[ext_resource type="Script" uid="uid://wqj1xrdv8ofv" path="res://SRC/Components/interactable.gd" id="1_n4eyp"]
+[ext_resource type="Resource" uid="uid://bc0sbbbj5qil1" path="res://SRC/Scenes/Shop/shop_inventory.tres" id="2_o3575"]
+[ext_resource type="Texture2D" uid="uid://colevs2o8l5k4" path="res://Assets/trade_offer.jpg" id="4_sa84k"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hk3cl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1aiv4"]
+albedo_color = Color(0.8327576, 0.71593195, 0.49086052, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hk3cl"]
+material = SubResource("StandardMaterial3D_1aiv4")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gx0c2"]
+size = Vector3(1.1, 1.9920654, 1.1)
+
+[node name="Shop" type="StaticBody3D" unique_id=2071277490]
+script = ExtResource("1_1aiv4")
+inventory = ExtResource("2_o3575")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1755036047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_hk3cl")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=539797049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_hk3cl")
+
+[node name="Interactable" type="Area3D" parent="." unique_id=627181779]
+collision_layer = 2147483648
+collision_mask = 0
+script = ExtResource("1_n4eyp")
+metadata/_custom_type_script = "uid://wqj1xrdv8ofv"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable" unique_id=1132857592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9960327, 0)
+shape = SubResource("BoxShape3D_gx0c2")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1668163528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8577285, 0)
+billboard = 1
+text = "<!> TRADE OFFER <!>"
+font_size = 20
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1526001479]
+transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, 0, 1.3534083, 0)
+billboard = 1
+texture = ExtResource("4_sa84k")
+
+[connection signal="interaction" from="Interactable" to="." method="_on_interactable_interaction"]

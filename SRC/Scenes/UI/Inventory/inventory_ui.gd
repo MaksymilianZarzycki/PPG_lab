@@ -25,7 +25,7 @@ func on_inventory_update():
 	for item: Item in inventory.items:
 		var new_item: InventoryUIItem = item_scene.instantiate()
 		item_container.add_child(new_item)
-		new_item.name_label.text = item.name
+		new_item.name_label.text = item.name +" x"+str(inventory.items[item])
 		new_item.value_label.text = "$"+str(item.value)
 		new_item.item_drop.connect(on_item_drop.bind(item))
 		new_item.item_use.connect(on_item_use.bind(item))

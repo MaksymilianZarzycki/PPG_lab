@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://b4j3x52t5td5q"]
+
+[ext_resource type="PackedScene" uid="uid://chikpq4ekpphf" path="res://SRC/Scenes/UI/Shop/shop_ui.tscn" id="1_hnyrb"]
+[ext_resource type="PackedScene" uid="uid://dc2xrmvnwtx3c" path="res://SRC/Scenes/UI/Mnimap/minimap.tscn" id="2_u4e6e"]
+[ext_resource type="PackedScene" uid="uid://ot0mgn8eq208" path="res://SRC/Scenes/UI/Stats/stats_ui.tscn" id="3_sqksd"]
+[ext_resource type="Resource" uid="uid://dqvfbyxop811x" path="res://SRC/Scenes/Player/player_stats.tres" id="4_l875u"]
+[ext_resource type="PackedScene" uid="uid://nby4qq1uvvvq" path="res://SRC/Scenes/UI/Inventory/inventory.tscn" id="5_tsbw5"]
+[ext_resource type="Resource" uid="uid://doqljlworbrmv" path="res://SRC/Scenes/Player/player_inventory.tres" id="6_5mc30"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hk3cl"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 1
+
+[node name="Hud" type="CanvasLayer" unique_id=882849994]
+
+[node name="ShopUI" parent="." unique_id=945429701 instance=ExtResource("1_hnyrb")]
+visible = false
+
+[node name="Crosshair" type="Control" parent="." unique_id=1004602217]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Crosshair" unique_id=909983339]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.5
+offset_top = -2.5
+offset_right = 2.5
+offset_bottom = 2.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hk3cl")
+
+[node name="Label" type="Label" parent="." unique_id=910698417]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Control" type="Control" parent="." unique_id=2050798731]
+custom_minimum_size = Vector2(170, 170)
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Minimap" parent="Control" unique_id=1996332993 instance=ExtResource("2_u4e6e")]
+layout_mode = 1
+
+[node name="Stats" type="Control" parent="." unique_id=256837675]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -24.0
+offset_right = 105.0
+grow_vertical = 0
+
+[node name="Stats_UI" parent="Stats" unique_id=54466872 instance=ExtResource("3_sqksd")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+grow_horizontal = 0
+grow_vertical = 1
+size_flags_horizontal = 4
+size_flags_vertical = 4
+stats = ExtResource("4_l875u")
+
+[node name="Inventory" parent="." unique_id=1099648837 instance=ExtResource("5_tsbw5")]
+visible = false
+inventory = ExtResource("6_5mc30")

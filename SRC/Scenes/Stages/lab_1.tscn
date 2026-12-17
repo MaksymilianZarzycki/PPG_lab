@@ -1,17 +1,33 @@
 [gd_scene format=3 uid="uid://ckx12tnqwbx8x"]
 
+[ext_resource type="PackedScene" uid="uid://chikpq4ekpphf" path="res://SRC/Scenes/UI/Shop/shop_ui.tscn" id="1_1wjjm"]
 [ext_resource type="PackedScene" uid="uid://3vivtebu80nx" path="res://SRC/Scenes/Box/box.tscn" id="1_cobbh"]
+[ext_resource type="PackedScene" uid="uid://dc2xrmvnwtx3c" path="res://SRC/Scenes/UI/Mnimap/minimap.tscn" id="2_ar8hj"]
 [ext_resource type="PackedScene" uid="uid://c4nckhb1xykmr" path="res://SRC/Scenes/Player/player.tscn" id="2_iv3tw"]
 [ext_resource type="PackedScene" uid="uid://i4n3p8crxy7r" path="res://SRC/Scenes/Target/target.tscn" id="3_8alel"]
 [ext_resource type="PackedScene" uid="uid://cbdkjdnr5gree" path="res://SRC/Scenes/TopDownCamera/top_down_camera.tscn" id="3_d07cm"]
+[ext_resource type="PackedScene" uid="uid://ot0mgn8eq208" path="res://SRC/Scenes/UI/Stats/stats_ui.tscn" id="3_ryvt0"]
 [ext_resource type="PackedScene" uid="uid://b2mnxb3wdqskh" path="res://SRC/Scenes/Destructible/destructible.tscn" id="4_8alel"]
+[ext_resource type="Resource" uid="uid://dqvfbyxop811x" path="res://SRC/Scenes/Player/player_stats.tres" id="4_ah2ft"]
+[ext_resource type="PackedScene" uid="uid://nby4qq1uvvvq" path="res://SRC/Scenes/UI/Inventory/inventory.tscn" id="5_btbav"]
 [ext_resource type="PackedScene" uid="uid://dna40kkcni4rj" path="res://SRC/Scenes/StatChangeArea/stat_change_area.tscn" id="6_k2bdc"]
+[ext_resource type="Resource" uid="uid://doqljlworbrmv" path="res://SRC/Scenes/Player/player_inventory.tres" id="6_to0ox"]
+[ext_resource type="PackedScene" uid="uid://byl8yxkf0yhrm" path="res://SRC/Scenes/Shop/shop.tscn" id="7_ryvt0"]
 [ext_resource type="PackedScene" uid="uid://coibxrpobqcu4" path="res://SRC/Scenes/Items/StatPotion/health/health_potion.tscn" id="7_u40ca"]
+[ext_resource type="Script" uid="uid://ev4db650x8qd" path="res://SRC/Scenes/UI/Mnimap/minimap_area.gd" id="8_ar8hj"]
 [ext_resource type="PackedScene" uid="uid://bdkkk2tdro4r0" path="res://SRC/Scenes/Items/StatPotion/mana/mana_potion.tscn" id="8_tlf4r"]
 [ext_resource type="PackedScene" uid="uid://d2sjlx8jn22t6" path="res://SRC/Scenes/ItemSpawner/item_spawner.tscn" id="9_tlf4r"]
 [ext_resource type="Script" uid="uid://6rd81sgracqq" path="res://SRC/Components/item.gd" id="10_mecrx"]
 [ext_resource type="Resource" uid="uid://ddtyeug5ebpst" path="res://SRC/Scenes/Items/StatPotion/mana/mana_potion.tres" id="11_s5dwu"]
 [ext_resource type="Resource" uid="uid://dminl0ur1dgq6" path="res://SRC/Scenes/Items/StatPotion/health/health_potion.tres" id="12_pja3b"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hk3cl"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k50j0"]
 albedo_color = Color(0.21072274, 0.4370718, 0.3483697, 1)
@@ -27,7 +43,94 @@ size = Vector3(100, 1, 100)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_k50j0"]
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_ryvt0"]
+radius = 30.0
+
 [node name="Test" type="Node3D" unique_id=2101747362]
+
+[node name="Hud" type="CanvasLayer" parent="." unique_id=882849994]
+
+[node name="ShopUI" parent="Hud" unique_id=945429701 instance=ExtResource("1_1wjjm")]
+visible = false
+
+[node name="Crosshair" type="Control" parent="Hud" unique_id=1004602217]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Hud/Crosshair" unique_id=909983339]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.5
+offset_top = -2.5
+offset_right = 2.5
+offset_bottom = 2.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hk3cl")
+
+[node name="Label" type="Label" parent="Hud" unique_id=910698417]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Control" type="Control" parent="Hud" unique_id=2050798731]
+custom_minimum_size = Vector2(170, 170)
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Minimap" parent="Hud/Control" unique_id=1996332993 node_paths=PackedStringArray("viewport") instance=ExtResource("2_ar8hj")]
+layout_mode = 1
+viewport = NodePath("../../../Player/MinimapArea2/SubViewport")
+
+[node name="Stats" type="Control" parent="Hud" unique_id=256837675]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -24.0
+offset_right = 105.0
+grow_vertical = 0
+
+[node name="Stats_UI" parent="Hud/Stats" unique_id=54466872 instance=ExtResource("3_ryvt0")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+grow_horizontal = 0
+grow_vertical = 1
+size_flags_horizontal = 4
+size_flags_vertical = 4
+stats = ExtResource("4_ah2ft")
+
+[node name="Inventory" parent="Hud" unique_id=1099648837 node_paths=PackedStringArray("player") instance=ExtResource("5_btbav")]
+visible = false
+player = NodePath("../../Player")
+inventory = ExtResource("6_to0ox")
 
 [node name="Ground" type="StaticBody3D" parent="." unique_id=1363470158]
 
@@ -104,8 +207,26 @@ shape = SubResource("BoxShape3D_k50j0")
 transform = Transform3D(0.68059766, -0.69940317, -0.21822529, 0, -0.29785445, 0.95461136, -0.7326573, -0.6497063, -0.20271905, 0, 0, 0)
 shadow_enabled = true
 
-[node name="Player" parent="." unique_id=1509667205 instance=ExtResource("2_iv3tw")]
+[node name="Player" parent="." unique_id=1509667205 node_paths=PackedStringArray("hud") instance=ExtResource("2_iv3tw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.30614, 5.76332, 4.9870462)
+hud = NodePath("../Hud")
+
+[node name="MinimapArea2" type="Area3D" parent="Player" unique_id=45139613]
+collision_layer = 1073741824
+collision_mask = 1073741824
+script = ExtResource("8_ar8hj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player/MinimapArea2" unique_id=1497200447]
+shape = SubResource("SphereShape3D_ryvt0")
+
+[node name="SubViewport" type="SubViewport" parent="Player/MinimapArea2" unique_id=1685318725]
+size = Vector2i(150, 150)
+
+[node name="Camera3D" type="Camera3D" parent="Player/MinimapArea2/SubViewport" unique_id=474929299]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 14, 0)
+projection = 1
+fov = 37.849285
+size = 60.0
 
 [node name="TopDownCamera" parent="." unique_id=1619386147 node_paths=PackedStringArray("controlled_character") instance=ExtResource("3_d07cm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.232, 20, -7.119)
@@ -250,5 +371,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2779312, -0.57249236, 0.53
 [node name="Marker3D12" type="Marker3D" parent="ItemSpawner" unique_id=1061488851]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2779312, -0.57249236, 0.5301285)
 
+[node name="Shop" parent="." unique_id=2071277490 node_paths=PackedStringArray("shop_ui") instance=ExtResource("7_ryvt0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.078769, 0.50000024, -17.836033)
+shop_ui = NodePath("../Hud/ShopUI")
+
+[connection signal="area_entered" from="Player/MinimapArea2" to="Player/MinimapArea2" method="_on_area_entered"]
+[connection signal="area_exited" from="Player/MinimapArea2" to="Player/MinimapArea2" method="_on_area_exited"]
+[connection signal="body_entered" from="Player/MinimapArea2" to="Player/MinimapArea2" method="_on_body_entered"]
+[connection signal="body_exited" from="Player/MinimapArea2" to="Player/MinimapArea2" method="_on_body_exited"]
 [connection signal="rts_mode_changed" from="TopDownCamera" to="Player" method="on_rts_mode_change"]
 [connection signal="rts_target_set" from="TopDownCamera" to="Player" method="on_rts_target_set"]

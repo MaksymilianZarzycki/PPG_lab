@@ -3,16 +3,21 @@ extends Resource
 
 signal inventory_update()
 
-var items: Array[Item]
-var money: int: set = set_money
+@export var items: Dictionary[Item, int]
+@export var money: int: set = set_money
 
 func add_item(item: Item):
-	items.append(item)
-	items.sort_custom(func(a,b): return a.name < b.name)
+	if items.has(item):
+		items[item]+=1
+	else:
+		items[item] = 1
 	inventory_update.emit()
 
 func remove_item(item: Item):
-	items.erase(item)
+	if items[item] and items[item]>1:
+		items[item]-=1
+	else:
+		items.erase(item)
 	inventory_update.emit()
 
 func drop_item(item: Item, parent: Node, position: Vector3):
